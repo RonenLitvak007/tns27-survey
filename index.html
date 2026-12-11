@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>סקר דירוג תכני הכנס</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#14263a;--accent:#f15928;--bg:#f3f5f7;--card:#fff;--ink:#1c232b;--mute:#5f6b78;--line:#d6dce2;--ok:#1d7a4f;--bad:#b3261e;--soft:#fdf1ea;
+ --font:"Heebo","Open Sans","Arial Hebrew",Arial,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--navy:#0f1d2c;--bg:#111920;--card:#1a242e;--ink:#e8edf2;--mute:#9aa7b4;--line:#33414f;--ok:#5fcf9a;--bad:#ff8a80;--soft:#3a2418;color-scheme:dark}}
+:root[data-theme="dark"]{--navy:#0f1d2c;--bg:#111920;--card:#1a242e;--ink:#e8edf2;--mute:#9aa7b4;--line:#33414f;--ok:#5fcf9a;--bad:#ff8a80;--soft:#3a2418;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--navy);color:#fff;padding:14px 16px;border-bottom:4px solid var(--accent)}
+.top .in{max-width:680px;margin:0 auto;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.top b{font-size:18px;font-weight:800}
+.top span{font-size:13px;opacity:.85}
+.prog{height:5px;background:var(--line)}.prog i{display:block;height:100%;background:var(--accent);width:0}
+main{max-width:680px;margin:0 auto;padding:16px 16px 110px}
+.preview{background:var(--soft);border:1px solid var(--accent);border-radius:8px;padding:8px 12px;font-size:14px;margin-bottom:14px}
+h1{font-size:24px;line-height:1.25;margin:6px 0 10px;text-wrap:balance}
+h2{font-size:21px;margin:4px 0 4px;text-wrap:balance}
+.lead{color:var(--mute);margin:0 0 12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:12px}
+.box ul{margin:6px 0 0;padding-inline-start:20px}.box li{margin-bottom:6px}
+.scale{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.scale div{border:1px solid var(--line);border-radius:8px;padding:6px 4px;text-align:center;font-size:13px}
+.scale b{display:block;font-size:18px;color:var(--accent)}
+label.f{display:block;font-weight:700;margin-bottom:6px}
+input[type=text],textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+</style>
+<header class="top"><div class="in"><b>כנס הצעד הבא 2027</b><span id="step">סקר דירוג תכנים</span></div></header>
+<div class="prog"><i id="bar"></i></div>
+
+<style>
+.quota{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 8px;border-bottom:1px solid var(--line);margin-bottom:12px;display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;border-radius:999px;padding:4px 10px;border:1px solid var(--line);background:var(--card);font-variant-numeric:tabular-nums}
+.chip.ok{border-color:var(--ok);color:var(--ok)}.chip.no{border-color:var(--bad);color:var(--bad)}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;border-inline-start:5px solid var(--line)}
+.item.done{border-inline-start-color:var(--ok)}.item.miss{border-color:var(--bad);border-inline-start-color:var(--bad)}
+.item h3{font-size:17px;margin:0 0 2px;line-height:1.3}
+.item h3 small{color:var(--accent);font-weight:800;margin-inline-end:6px}
+.item p{margin:0 0 4px;font-size:15px}
+.who{font-size:13px;color:var(--mute);margin-bottom:6px}
+.q{background:var(--bg);border-radius:8px;padding:10px 12px;margin:8px 0}
+.q .qt{font-weight:700;font-size:15px;margin-bottom:6px}
+.q .tag{display:inline-block;font-size:12px;background:var(--navy);color:#fff;border-radius:4px;padding:0 6px;margin-inline-end:6px}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:7px 4px;font-size:15px;cursor:pointer}
+.opt input{margin-top:4px;accent-color:var(--accent);width:18px;height:18px;flex:none}
+.grade{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.grade button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:7px 2px;cursor:pointer;font-size:12.5px;line-height:1.2;min-height:52px}
+.grade button b{display:block;font-size:19px}
+.grade button[aria-pressed=true]{background:#1d7a4f;border-color:#1d7a4f;color:#fff;font-weight:700;box-shadow:0 0 0 2px #1d7a4f55}
+.fx{font-size:14px;font-weight:700;background:var(--bg);border-radius:8px;padding:8px 10px;margin-top:8px}
+.item.fixed{border-inline-start-color:var(--navy)}
+.q textarea{margin-top:6px}.box>.q{margin-bottom:0}
+.box.hl{border-inline-start:5px solid var(--accent)}.box p{margin:6px 0 0}
+.gl{font-size:13px;color:var(--mute);margin-top:8px}
+.warn{color:var(--bad);font-size:14px;font-weight:500;margin-top:6px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px}
+.nav .in{max-width:680px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.nav button{font-size:16px;font-weight:700;border-radius:8px;padding:11px 18px;cursor:pointer;border:1.5px solid var(--navy)}
+#next{background:var(--accent);border-color:var(--accent);color:#fff;flex:1}
+#back{background:var(--card);color:var(--ink)}
+#msg{max-width:680px;margin:0 auto 8px;color:var(--bad);font-size:14px;font-weight:500}
+select{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.add{width:100%;font-size:15px;font-weight:700;padding:10px;border-radius:8px;border:1.5px dashed var(--navy);background:transparent;color:var(--ink);cursor:pointer}
+.lnk{margin-top:8px;background:none;border:0;color:var(--bad);font-size:14px;cursor:pointer;padding:4px 0;text-decoration:underline}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:5px 4px;text-align:start}td:last-child,th:last-child{text-align:center;width:48px;font-variant-numeric:tabular-nums}
+</style>
+<main id="app">
+  <h1>סקר דירוג תכני הכנס</h1>
+  <p class="lead">טוען את הסקר…</p>
+</main>
+<div class="nav"><div id="msg" role="alert"></div><div class="in"><button id="back" type="button">חזרה</button><button id="next" type="button">התחלה</button></div></div>
+
+<script>
+const API="https://script.google.com/macros/s/AKfycbxlLueEcyJ-ULPeuV_BxHO_AxXZaztHMNYJDOUjqxsZ7QVVVxTysfL5Fx_j3GRDwA/exec";
+const L={4:"חייב להיות",3:"חשוב",2:"נחמד שיהיה",1:"אפשר לוותר"};
+const YN=["כן","לא"];
+const SPLIT=["חלוקה לנשים ולגברים","מעגלים משותפים","חלוקה לפי גילאים"], LEAD=["קטועים","מומחה"];
+const T=[
+{n:"הרצאות רפואיות",items:[
+ {t:"שיקום אחר השיקום",d:"המשך השיקום בבית, ומתי בעצם נגמר השיקום ומתחילים החיים."},
+ {t:"תזונה למחלות כלי דם וסוכרת",d:"הרצאת וולנס: בניית תפריט נכון למי שמתמודד עם מחלות כלי דם או סוכרת."},
+ {t:"תזונה למתאמנים",d:"הרצאת וולנס: בניית תפריט נכון למי שמתאמן ועוסק בספורט."},
+ {t:"אוסאואינטגרציה (שתל בורג)",d:"איך הניתוח מתבצע, מה המשמעויות ואיך נראה התהליך השיקומי.",w:"ד\"ר ירון מור, איכילוב (טרם נסגר)",
+  q:[{id:"osseo",t:"באיזו מתכונת לקיים את התוכן?",o:["הרצאה אחת, שכוללת שיח עם קטועים שעברו את הניתוח","שני תכנים נפרדים: הרצאה רפואית, ופאנל \"חוויית מנותח שתל בורג\""]}]},
+ {t:"כאבי פנטום וכאבים כרוניים",d:"התמודדות עם כאבי פנטום וכאב כרוני, והפתרונות הקיימים.",w:"אנה אמיר, מנכ\"ל עמותת כאב (טרם נסגר)"},
+ {t:"מחלת ה-CRPS",d:"תסמונת הכאב האזורי המורכב: התמודדות ופתרונות קיימים."},
+ {t:"שיקום בגיל מבוגר",d:"איך משתקמים אחרי קטיעה בגיל מבוגר, מה שונה ומה ההשפעות. חשיבות האימון בגיל הזה.",w:"מאיה, פיזיותרפיסטית ראשית, בית בלב (טרם נסגר)"},
+ {t:"מבחן AMP",d:"הרצאה רפואית על המבחן, ואיך מתכוננים אליו.",w:"הפיזיותרפיסט הבכיר של בית לוינשטיין (טרם נסגר)",
+  q:[{id:"amp",t:"בנושא הסדנאות מוצעת גם סדנה מעשית להכנה ל-AMP. מה נכון לקיים?",o:["גם הרצאה וגם סדנה מעשית","רק הרצאה","רק סדנה מעשית עם פיזיותרפיסטים"]}]},
+ {t:"ריוויזיה של הגדם",d:"ניתוח לתיקון הגדם: מתי ובאילו מקרים."},
+ {t:"פוסט טראומה: פתרונות רפואיים",d:"הפתרונות הרפואיים הקיימים לטיפול בפוסט טראומה.",
+  q:[{id:"ptsd",t:"בהרצאות ההעשרה מוצע גם התוכן \"טראומה כחלק מהחיים\", על החיים בצל הפוסט טראומה. אם בוחרים רק אחד מהשניים, מה עדיף?",o:["ההרצאה הרפואית על הטיפול","הרצאת ההעשרה \"טראומה כחלק מהחיים\""]}]}
+]},
+{n:"הרצאות טכנולוגיות",items:[
+ {t:"שימוש בברך ממוחשבת (שתי הרצאות)",d:"הרצאה אחת לקטועי משרד הבריאות על ברך ריו, ושנייה למשרד הביטחון ואחרים על ברך ג'יניום. שימוש נכון, בטיחות ושימוש באפליקציה."},
+ {t:"פרוטזות יד: פיתוחים עתידיים",d:"הרצאה של הטכניון על פיתוחים וחידושים בפרוטזות היד.",w:"יעקב, הטכניון (טרם נסגר)"},
+ {t:"פרוטזות מתקדמות: איך ייראה המחר",d:"הרצאה של הטכניון על הדור הבא של הפרוטזות.",w:"דנה ונילי, הטכניון (טרם נסגר)",
+  q:[{id:"plenary",t:"האם ההרצאה מתאימה להיות הרצאת הפתיחה של הכנס, במליאה?",o:YN}]},
+ {t:"עולם פרוטזות הספורט",d:"אילו פרוטזות ספורט קיימות בשוק, מה הזכאויות ולמי כל אחת מתאימה."},
+ {t:"בינה מלאכותית בהקשר לקטועים",d:"החיבור בין בינה מלאכותית לעולמם של קטועים. התוכן טרם גובש. בהעשרה מוצעת בנפרד הרצאה כללית על AI.",
+  q:[{id:"ai",t:"יש לך רעיון לתוכן מתאים? (לא חובה)",text:1}]},
+ {t:"פרוטזה ממוחשבת לקטועי יד: חוויית משתמש",d:"הרצאה מקצועית, ופאנל עם קטועים שמשתמשים בפרוטזה."}
+]},
+{n:"הרצאות העשרה",items:[
+ {t:"קטועים כוכבי רשת",d:"פאנל של קטועים יוצרי תוכן: איך התחילו, מה הם מעלים ואיך מתחילים.",w:"אסתי סגל, הנרי, אסנת חדד, ליאורה קקון, שליו ביטון (טרם נסגר)",
+  q:[{id:"stars_more",t:"יש לך הצעות למשתתפים נוספים בפאנל? (לא חובה)",text:1}]},
+ {t:"סטוריטלינג",d:"איך לספר את הסיפור שלי. כלים ראשונים לבניית הרצאה או תוכן לרשתות. מועבר על ידי מומחה בתחום, לא על ידי קטוע."},
+ {t:"לטייל בחו\"ל כקטוע",d:"כל מה שצריך לדעת. פאנל עם קטועים שמטיילים הרבה בעולם.",w:"אסתי סגל וניתאי (טרם נסגר)"},
+ {t:"טיולי ג'יפים: מתחביב למקצוע",d:"ניתאי שנהר מספר איך הפך תחביב למקצוע.",w:"ניתאי שנהר (טרם נסגר)"},
+ {t:"נגישות הבית",d:"כיצד להנגיש את הבית: מה חשוב ואיך עושים. מומחית נגישות."},
+ {t:"פתיחת עסק עצמאי",d:"כלים ראשונים לפתיחת עסק, ואיך מתחילים."},
+ {t:"כלכלה נכונה",d:"טיפים להתנהלות תקציבית נכונה.",w:"ערן קליש (טרם נסגר)"},
+ {t:"טראומה כחלק מהחיים",d:"כיצד חיים בצל הפוסט טראומה."},
+ {t:"שוק העבודה ובחירת קריירה",d:"הרצאה של \"תעסוקה שווה\" על האפשרויות לשינוי קריירה."},
+ {t:"שימוש ב-AI בחיי היום יום",d:"הרצאה מעשית: כיצד להשתמש בבינה מלאכותית ביום יום."}
+]},
+{n:"הרצאות השראה והעצמה אישית",items:[
+ {t:"אבידע בכר",d:"סיפור ההישרדות בממ\"ד בבארי ואובדן אשתו ובנו. איך ממשיכים את החיים."},
+ {t:"אלישע מדן",d:"מהפציעה לפעילות פרלמנטרית."},
+ {t:"סטארטאפ פורץ דרך",d:"בכיר מהמשק הישראלי שהקים סטארטאפ."},
+ {t:"סיפורה של PALTA",d:"שי סניור על הקמת חברה לאופנה לבעלי מוגבלויות."},
+ {t:"טיפוס הרים",d:"חן שקד: מההתמודדות עם מות אמו מסרטן ועד הפסגות הגבוהות בעולם. החברה שלו מוציאה גם טיולים מונגשים."},
+ {t:"פאנל ספורטאים אלופים",d:"ארבעה ספורטאים אלופים, כל אחד מתחום ספורט אחר."},
+ {t:"היריון ולידה כקטועה",d:"פאנל עם אימהות צעירות על ההיריון, הלידה והאימהות.",w:"סופי וקורל (טרם נסגר)"},
+ {t:"זוגיות כקטוע (מעגל שיח)",d:"מעגל שיח על זוגיות.",
+  preT:"לפני הדירוג: איך לקיים את מעגלי השיח על זוגיות ועל דימוי גוף",
+  pre:[{id:"circ_split",t:"איך לחלק את המשתתפים במעגלים האלה?",o:SPLIT,other:1},{id:"circ_lead",t:"מי מנחה את המעגלים האלה?",o:LEAD,other:1}]},
+ {t:"דימוי גוף (מעגל שיח)",d:"מעגל שיח על דימוי גוף.",
+  post:[{id:"circ_more",t:"יש לך הצעות למעגלי שיח נוספים, בנושאים דומים שמעסיקים קטועים? (לא חובה)",text:1}]},
+ {t:"מעגל שיח לבני זוג ולמלווים",d:"מעגל שיח מונחה מקצועית, לבני הזוג ולמלווים של הקטועים."}
+]},
+{n:"סדנאות ספורט ופיזיותרפיה",intro:"המטרה: שהסדנאות יהפכו לפעילויות מובנות בבית הצעד הבא, עם הרשמה כבר בכנס. כארבע שעות של סדנאות, 50 דקות לסדנה, כארבע במקביל בכל שעה.",items:[
+ {t:"סדנת ריקוד",d:"סדנת ריקוד מותאמת: סלסה, זומבה או ריקוד סלוני."},
+ {t:"יוגה",d:"סדנת יוגה מותאמת לקטועים."},
+ {t:"פילאטיס מזרנים",d:"פילאטיס על מזרנים, מותאם לקטועים."},
+ {t:"קרוספיט",d:"סדנת קרוספיט מותאמת לקטועים."},
+ {t:"אגרוף",d:"סדנת אגרוף מותאמת לקטועים."},
+ {t:"אימון כוח וחדר כושר",d:"אימון כוח ועבודה בחדר כושר."},
+ {t:"פיזיותרפיה בכיסאות גלגלים",d:"סדנת פיזיותרפיה למשתמשים בכיסא גלגלים."},
+ {t:"סדנת הכנה למבחן AMP",d:"סדנה מעשית להכנה למבחן, משלימה את ההרצאה הרפואית."},
+ {t:"אימון פיזיותרפיה ביתי",d:"איך מתאמנים לבד בבית."},
+ {t:"סדנת פיזיו לקטועי דאבל (כפולה)",d:"סדנה ייעודית לקטועי דאבל, באורך כפול.",fixed:1},
+ {t:"סדנת פיזיו וספורט לילדים (כפולה)",d:"פיזיותרפיה וספורט לילדים, באורך כפול.",fixed:1}
+]},
+{n:"זכויות והטבות",items:[
+ {t:"ארבעה פאנלים לפי מגזר ביטוחי",d:"במקביל: משרד הבריאות, משרד הביטחון, תאונות עבודה, תאונות דרכים. שאלות נשלחות מראש. בכל פאנל שניים עד שלושה מומחים ומנחה מטעם הצעד הבא."},
+ {t:"הטבות מס לנכים בעלי עסקים",d:"הטבות המס שמגיעות לנכים בעלי עסקים."},
+ {t:"דגשים לבחירת עורך דין לתביעות נזיקין, נכות וגוף",d:"מה כדאי לדעת, מה העלויות ומה לדרוש מעורך הדין."},
+ {t:"עמדות לטיפול בבעיות אישיות",d:"עמדות של משרד הבריאות ושל ביטוח לאומי לטיפול בבעיות אישיות של משתתפים.",
+  q:[{id:"desks",t:"יש חשש שהעמדות ייצרו עומס ותורים, שמשתתפים לא יגיעו בגללן לתכנים, ושפתרון בעיות אישיות אינו ממטרות הכנס. האם לקיים אותן?",o:["לקיים","לא לקיים"],note:1}]}
+]},
+{n:"ילדים והורים",intro:"התכנים האלה יתקיימו במקביל לתכנים של האוכלוסייה הבוגרת.",items:[
+ {t:"התאמת פרוטזות לילדים",d:"פרוטזות יד ורגל לילדים. אורטופדית ילדים ופרוטזיסט.",g:"רפואה"},
+ {t:"מעגל שיח מונחה מקצועית להורים",d:"מעגל שיח להורים לילדים קטועים, בהנחיה מקצועית.",g:"העצמה אישית"},
+ {t:"מעגל שיח בין הורים צעירים להורים ותיקים",d:"הורים ותיקים והורים צעירים משתפים בניסיון ובשאלות.",g:"העצמה אישית",
+  q:[{id:"par_fmt",t:"שני מעגלי ההורים (המונחה מקצועית, וצעירים עם ותיקים): איך לקיים?",o:["מעגל אחד משותף, בזמן כפול","שני מעגלים נפרדים, קודם המעגל המונחה מקצועית","שני מעגלים נפרדים, קודם הורים צעירים עם ותיקים"]},
+     {id:"par_lead",t:"האם גם במעגל בין הורים צעירים לוותיקים נדרש מנחה מקצועי?",o:YN}]},
+ {t:"לגדל עצמאות בלי לבלום",d:"הרצאה משותפת של אם ובת, שרה וחיה יפלח.",g:"העצמה אישית"},
+ {t:"לגדול כילד קטוע",d:"פאנל עם שלושה קטועים בוגרים שגדלו כילדים קטועים.",g:"העצמה אישית"},
+ {t:"סדנת תנועה, שחרור והפגת מתחים להורים",d:"סדנת תנועה להורים.",g:"ספורט ופיזיותרפיה"},
+ {t:"סדנת פיזיו וספורט לילדים ולהורים יחד",d:"סדנה משותפת לילדים ולהוריהם.",g:"ספורט ופיזיותרפיה"},
+ {t:"סדנת ספורט לילדים בלבד",d:"סדנת ספורט שמיועדת רק לילדים."},
+ {t:"מפגש ילדים עם קטוע בוגר",d:"ילדים קטועים, לפי גילאים, נפגשים עם קטוע בוגר שקרוב לגילם. בשילוב הנחיה מקצועית."},
+ {t:"סדנת אומנות או קומיקס לילדים",d:"סדנת יצירה לילדים."},
+ {t:"\"אלופים בגובה העיניים\"",d:"מפגש של הורים וילדים עם ספורטאי קטוע צעיר."},
+ {t:"חפש את המטמון או \"המירוץ למיליון\"",d:"פעילות לילדים בלבד, ברחבי המלון."}
+]}];
+
+const S={page:-1,name:"",g:{},a:{},fb:[{k:"",x:""}],gen:""};   // g["topic-item"]=1..4, a[qid]=answer
+const $=s=>document.querySelector(s), app=$("#app"), msg=$("#msg");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const maxTop=n=>Math.floor(n/3), minLow=n=>Math.ceil(n/3);
+const allQ=it=>[...(it.pre||[]),...(it.q||[]),...(it.post||[])];
+const opts=q=>q.other?[...q.o,"אחר"]:q.o;
+function counts(ti){const it=T[ti].items;let top=0,low=0,done=0,n=0;it.forEach((x,i)=>{if(x.fixed)return;n++;const v=S.g[ti+"-"+i];if(v){done++;if(v==4)top++;if(v<=2)low++}});return{top,low,done,n}}
+function qh(q){return `<div class="q" id="q_${q.id}"><div class="qt"><span class="tag">שאלה</span>${esc(q.t)}</div>
+ ${q.text?`<textarea id="tx_${q.id}" rows="2">${esc(S.a[q.id]||"")}</textarea>`
+  :opts(q).map((o,k)=>`<label class="opt"><input type="radio" name="${q.id}" id="${q.id}_${k}" value="${k}" ${S.a[q.id]===o?"checked":""}><span>${esc(o)}</span></label>`).join("")
+   +(q.other||q.note?`<textarea id="tx_${q.id}_x" rows="2" aria-label="${q.other?"פירוט":"הערה"}" placeholder="${q.other?"פירוט, אם בחרת אחר":"הערה (לא חובה)"}">${esc(S.a[q.id+"_x"]||"")}</textarea>`:"")}</div>`}
+
+function intro(){
+ app.innerHTML=`<h1>סקר דירוג תכני הכנס</h1>
+ <p class="lead">כ-10 דקות. ${T.length} נושאים, ${T.reduce((a,t)=>a+t.items.length,0)} תכנים.</p>
+ <div class="box hl"><b>למה הדירוג שלך חשוב</b>
+ <p>התכנים שכאן נבחרו אחרי סיעור מוחות וחשיבה רבה. אי אפשר להכניס את כולם לכנס, ולכן הדירוג שלך הוא שיקבע מה ייכנס.</p>
+ <p><b>בסוף הסקר</b> יש חלק של הצעות למרצים והערות, לכל תוכן שרוצים.</p></div>
+ <div class="box"><b>איך מדרגים</b><ul>
+ <li>מדרגים כל תוכן לפי <b>החשיבות שלו לקטוע ולכנס</b>, לא לפי טעם אישי.</li>
+ <li>כל תוכן מקבל ציון, מ-1 עד 4. אי אפשר לדלג.</li>
+ <li>צריך להכריע: בכל נושא רק כשליש מהתכנים יכולים לקבל 4, ולפחות שליש חייבים לקבל 1 או 2.</li>
+ <li>ליד חלק מהתכנים יש שאלה קצרה על המתכונת. עונים עליה לפני הציון.</li></ul>
+ <div class="scale">${[4,3,2,1].map(v=>`<div><b>${v}</b>${L[v]}</div>`).join("")}</div></div>
+ <div class="box"><label class="f" for="nm">שם מלא</label><input type="text" id="nm" autocomplete="name" value="${esc(S.name)}"></div>`;
+ $("#nm").oninput=e=>S.name=e.target.value;
+}
+
+function topic(ti){
+ const t=T[ti],n=t.items.length;
+ app.innerHTML=`<h2>${ti+1}. ${esc(t.n)}</h2>
+ <p class="lead">${t.intro?esc(t.intro)+" ":""}מדרגים לפי החשיבות לקטוע ולכנס.</p>
+ <div class="quota" id="quota" aria-live="polite"></div>
+ ${t.items.map((it,i)=>`${it.pre?`<div class="box"><b>${esc(it.preT)}</b>${it.pre.map(qh).join("")}</div>`:""}
+ <section class="item ${it.fixed?"fixed":""}" id="it${i}">
+  <h3><small>${ti+1}.${i+1}</small>${esc(it.t)}</h3>
+  <p>${esc(it.d)}</p>
+  ${it.w?`<div class="who">מרצה: ${esc(it.w)}</div>`:""}${it.g?`<div class="who">שייך לתחום: ${esc(it.g)}</div>`:""}
+  ${(it.q||[]).map(qh).join("")}
+  ${it.fixed?`<div class="fx">מתקיים בכל מקרה. אין לדרג תוכן זה.</div>`:`<div class="gl">הציון שלך לתוכן הזה:</div>
+  <div class="grade" role="group" aria-label="ציון ל${esc(it.t)}">${[4,3,2,1].map(v=>`<button type="button" class="g${v}" id="g${i}_${v}" data-i="${i}" data-v="${v}" aria-pressed="false"><b>${v}</b>${L[v]}</button>`).join("")}</div>
+  <div class="warn" id="w${i}"></div>`}</section>
+ ${(it.post||[]).map(q=>`<div class="box">${qh(q)}</div>`).join("")}`).join("")}`;
+ app.querySelectorAll(".grade button").forEach(b=>b.onclick=()=>grade(ti,+b.dataset.i,+b.dataset.v));
+ app.querySelectorAll("input[type=radio]").forEach(r=>r.onchange=()=>{const q=findQ(ti,r.name);S.a[r.name]=opts(q)[+r.value];$("#q_"+r.name).style.outline="";});
+ app.querySelectorAll("textarea").forEach(x=>x.oninput=()=>S.a[x.id.slice(3)]=x.value);
+ paint(ti);
+}
+function findQ(ti,id){for(const it of T[ti].items)for(const q of allQ(it))if(q.id===id)return q}
+function grade(ti,i,v){
+ const c=counts(ti),cur=S.g[ti+"-"+i],w=$("#w"+i);
+ app.querySelectorAll(".warn").forEach(x=>x.textContent="");
+ if(v==4&&cur!=4&&c.top>=maxTop(c.n)){w.textContent=`כבר נתת 4 ל-${c.top} תכנים, וזה המקסימום בנושא הזה. כדי לתת 4 כאן, הורד קודם ציון לתוכן אחר.`;return}
+ S.g[ti+"-"+i]=v;msg.textContent="";paint(ti);
+}
+function paint(ti){
+ const c=counts(ti),mt=maxTop(c.n),ml=minLow(c.n);
+ T[ti].items.forEach((x,i)=>{if(x.fixed)return;const v=S.g[ti+"-"+i];$("#it"+i).classList.toggle("done",!!v);if(v)$("#it"+i).classList.remove("miss");
+  [4,3,2,1].forEach(k=>$("#g"+i+"_"+k).setAttribute("aria-pressed",v==k))});
+ $("#quota").innerHTML=`<span class="chip ${c.done==c.n?"ok":""}">דורגו ${c.done} מתוך ${c.n}</span>
+  <span class="chip ${c.top<=mt?"ok":"no"}">ציון 4: ${c.top} מתוך ${mt} לכל היותר</span>
+  <span class="chip ${c.low>=ml?"ok":"no"}">ציון 1 או 2: ${c.low}, נדרשים לפחות ${ml}</span>`;
+}
+function validate(ti){
+ const c=counts(ti),t=T[ti];
+ for(const it of t.items)for(const q of allQ(it))if(!q.text&&!S.a[q.id]){const el=$("#q_"+q.id);el.style.outline="2px solid var(--bad)";el.scrollIntoView({block:"center"});return"יש שאלה שעוד לא ענית עליה."}
+ if(c.done<c.n){let first;t.items.forEach((x,i)=>{if(!x.fixed&&!S.g[ti+"-"+i]){$("#it"+i).classList.add("miss");first=first||$("#it"+i)}});first.scrollIntoView({block:"center"});return`נשארו ${c.n-c.done} תכנים בלי ציון. כל תוכן חייב לקבל ציון.`}
+ if(c.low<minLow(c.n))return`צריך להכריע: לפחות ${minLow(c.n)} תכנים בנושא חייבים לקבל 1 או 2. כרגע יש ${c.low}.`;
+ return"";
+}
+function feedback(){
+ const opts=T.map((t,ti)=>`<optgroup label="${ti+1}. ${esc(t.n)}">${t.items.map((it,i)=>`<option value="${ti}-${i}">${ti+1}.${i+1} ${esc(it.t)}</option>`).join("")}</optgroup>`).join("");
+ app.innerHTML=`<h2>הצעות למרצים והערות</h2>
+ <p class="lead">לא חובה. בוחרים תוכן וכותבים הצעה למרצה או הערה. אפשר להוסיף כמה תכנים שרוצים.</p>
+ <div id="fbl">${S.fb.map((f,j)=>`<div class="box fb">
+  <label class="f" for="fk${j}">תוכן</label><select id="fk${j}" data-j="${j}"><option value="">בחירת תוכן</option>${opts}</select>
+  <label class="f" for="fx${j}" style="margin-top:10px">הצעה למרצה או הערה</label><textarea id="fx${j}" data-j="${j}" rows="3">${esc(f.x)}</textarea>
+  ${S.fb.length>1?`<button type="button" class="lnk" data-rm="${j}">הסרה</button>`:""}</div>`).join("")}</div>
+ <button type="button" class="add" id="addfb">הוספת תוכן נוסף</button>
+ <div class="box" style="margin-top:14px"><label class="f" for="gen">הערה כללית על תכני הכנס</label><textarea id="gen" rows="3">${esc(S.gen)}</textarea></div>`;
+ S.fb.forEach((f,j)=>{$("#fk"+j).value=f.k});
+ app.querySelectorAll("select").forEach(e=>e.onchange=()=>S.fb[+e.dataset.j].k=e.value);
+ app.querySelectorAll(".fb textarea").forEach(e=>e.oninput=()=>S.fb[+e.dataset.j].x=e.value);
+ app.querySelectorAll("[data-rm]").forEach(e=>e.onclick=()=>{S.fb.splice(+e.dataset.rm,1);feedback()});
+ $("#addfb").onclick=()=>{S.fb.push({k:"",x:""});feedback();$("#fk"+(S.fb.length-1)).focus()};
+ $("#gen").oninput=e=>S.gen=e.target.value;
+}
+function done(){
+ app.innerHTML=`<h1>תודה, ${esc(S.name)}</h1>
+ <div class="box hl"><b>התשובות נשלחו ונשמרו.</b> אפשר לסגור את הדף. זה הסיכום של מה שדירגת:</div>
+ ${T.map((t,ti)=>`<div class="box"><b>${ti+1}. ${esc(t.n)}</b><table><tr><th>תוכן</th><th>ציון</th></tr>
+ ${t.items.map((it,i)=>[it,S.g[ti+"-"+i]]).sort((a,b)=>(b[1]||0)-(a[1]||0)).map(([it,v])=>`<tr><td>${esc(it.t)}</td><td>${it.fixed?"קבוע":v||"-"}</td></tr>`).join("")}</table>
+ ${t.items.flatMap(allQ).filter(q=>S.a[q.id]||S.a[q.id+"_x"]).map(q=>`<p class="who"><b>${esc(q.t)}</b><br>${esc([S.a[q.id],S.a[q.id+"_x"]].filter(Boolean).join(" · "))}</p>`).join("")}</div>`).join("")}
+ ${(()=>{const f=S.fb.filter(f=>f.k&&f.x.trim());return f.length||S.gen.trim()?`<div class="box"><b>הצעות למרצים והערות</b>${f.map(f=>{const[a,b]=f.k.split("-");return`<p class="who"><b>${esc(T[a].items[b].t)}</b><br>${esc(f.x)}</p>`}).join("")}${S.gen.trim()?`<p class="who"><b>הערה כללית</b><br>${esc(S.gen)}</p>`:""}</div>`:""})()}`;
+}
+function show(){
+ msg.textContent="";const p=S.page;
+ $("#bar").style.width=Math.max(0,(p+1)/(T.length+2)*100)+"%";
+ $("#step").textContent=p<0?"סקר דירוג תכנים":p<T.length?`נושא ${p+1} מתוך ${T.length}`:p==T.length?"הצעות והערות":"סיום";
+ $("#back").style.display=(p<0||p>T.length)?"none":"";
+ $("#next").style.display=p>T.length?"none":"";
+ $("#next").textContent=p<0?"התחלה":p==T.length?"שליחה":p==T.length-1?"להצעות ולהערות":"לנושא הבא";
+ p<0?intro():p<T.length?topic(p):p==T.length?feedback():done();
+ window.scrollTo(0,0);
+}
+$("#next").onclick=()=>{
+ if(S.page<0){if(!S.name.trim()){msg.textContent="צריך למלא שם כדי להתחיל.";$("#nm").focus();return}}
+ else if(S.page<T.length){const e=validate(S.page);if(e){msg.textContent=e;return}}
+ else{send();return}
+ S.page++;show();
+};
+function send(){
+ const b=$("#next");b.disabled=true;b.textContent="שולח…";msg.textContent="";
+ const d={name:S.name.trim(),g:S.g,a:S.a,fb:S.fb.filter(f=>f.k&&f.x.trim()),gen:S.gen};
+ fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)})
+  .then(r=>r.json()).then(o=>{if(!o||!o.ok)throw new Error("save");b.disabled=false;S.page++;show();try{localStorage.removeItem(KEY)}catch(e){}})
+  .catch(()=>{b.disabled=false;b.textContent="שליחה";msg.textContent="השליחה לא הצליחה. בדוק את החיבור לאינטרנט ולחץ שוב על שליחה. התשובות שלך נשארו כאן."});
+}
+$("#back").onclick=()=>{S.page--;show()};
+const KEY="tns27-survey-v1";
+function save(){if(S.page>T.length)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+try{const o=JSON.parse(localStorage.getItem(KEY)||"null");if(o&&typeof o.page=="number"&&o.page<=T.length&&o.g&&o.a&&Array.isArray(o.fb))Object.assign(S,o)}catch(e){}
+document.addEventListener("input",save);document.addEventListener("click",()=>setTimeout(save,0));
+show();
+</script>
+</body>
+</html>
